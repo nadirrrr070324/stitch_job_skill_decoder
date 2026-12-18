@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { UploadFile, RestartAlt } from 'lucide-react';
+import { Upload, RotateCcw } from 'lucide-react';
 
 const SAMPLE_RESUME = `Aarav Sharma
 B.Tech Computer Science — Delhi Technological University
@@ -80,7 +80,7 @@ export default function ResumeMatcher() {
             </div>
           </div>
           <a href="/skill-gap-roadmap" className="absolute -top-3 -right-3 w-28 h-28 rounded-full bg-light-tertiary text-light-on-primary-container shadow-md flex flex-col items-center justify-center gap-gutter-xs hover:scale-105 transition-transform duration-state-change anim-float-badge">
-            <UploadFile className="w-5 h-5" />
+            <Upload className="w-5 h-5" />
             <span className="font-label text-label-sm text-center leading-tight">Upload<br />Resume</span>
           </a>
         </div>
@@ -89,7 +89,7 @@ export default function ResumeMatcher() {
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
         <article className="lg:col-span-2 h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md shadow-sm">
           <div className="border-2 border-dashed border-light-outline-variant rounded-lg p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm bg-light-surface-container-low dropzone" onClick={() => { runMatch(SAMPLE_RESUME); }}>
-            <UploadFile className="w-8 h-8 text-light-primary" />
+            <Upload className="w-8 h-8 text-light-primary" />
             <span className="font-title text-title-md text-light-on-surface">{fileName}</span>
             <span className="font-label text-label-sm text-light-on-surface-variant">{fileSize} · Text extracted securely</span>
           </div>
@@ -145,7 +145,7 @@ export default function ResumeMatcher() {
         setSuggestion('Quantify project outcomes');
         runMatch(SAMPLE_RESUME);
       }}>
-        <RestartAlt className="w-4 h-4" /> Use sample resume
+        <RotateCcw className="w-4 h-4" /> Use sample resume
       </button>
 
     </main>

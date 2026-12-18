@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { CheckCircle, BarChart, Clock, PlaylistAdd } from 'lucide-react';
+import { CheckCircle, BarChart, Clock, ListPlus } from 'lucide-react';
 
 const WEEKS = [
   { week: 'Week 1', hours: '10 hrs', title: 'Learn & practice SQL', desc: 'SELECT, WHERE, JOIN on SQLBolt + 15 practice queries.' },
@@ -68,7 +68,7 @@ export default function SkillGapRoadmap() {
             </div>
           </div>
           <a href="/my-progress" className="absolute -top-3 -right-3 w-28 h-28 rounded-full bg-light-tertiary text-light-on-primary-container shadow-md flex flex-col items-center justify-center gap-gutter-xs hover:scale-105 transition-transform duration-state-change anim-float-badge">
-            <PlaylistAdd className="w-5 h-5" />
+            <ListPlus className="w-5 h-5" />
             <span className="font-label text-label-sm text-center leading-tight">Track<br />Progress</span>
           </a>
         </div>

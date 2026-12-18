@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { PlaylistAdd } from 'lucide-react';
+import { ListPlus } from 'lucide-react';
 
 const QUESTIONS = [
   { id: 'q1', category: 'Technical', difficulty: 'Beginner', tag: 'REST APIs', question: 'What are GET and POST requests in a REST API?', sample: 'GET retrieves data from the server without modifying it, while POST sends new data in the request body to create a resource.' },
@@ -75,7 +75,7 @@ export default function InterviewPrep() {
             </div>
           </div>
           <a href="/analyze-job" className="absolute -top-3 -right-3 w-28 h-28 rounded-full bg-light-tertiary text-light-on-primary-container shadow-md flex flex-col items-center justify-center gap-gutter-xs hover:scale-105 transition-transform duration-state-change anim-float-badge">
-            <PlaylistAdd className="w-5 h-5" />
+            <ListPlus className="w-5 h-5" />
             <span className="font-label text-label-sm text-center leading-tight">Mock<br />Interview</span>
           </a>
         </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { AutoAwesome, ArrowForward } from 'lucide-react';
+import { Sparkles, ArrowRight } from 'lucide-react';
 
 export default function AnalyzeJob() {
   const { analysis, setAnalysis, analyzeText, missingSkills, showToast } = useApp();
@@ -71,7 +71,7 @@ export default function AnalyzeJob() {
             </div>
           </div>
           <a href="#jd-input" className="absolute -top-3 -right-3 w-28 h-28 rounded-full bg-light-tertiary text-light-on-primary-container shadow-md flex flex-col items-center justify-center gap-gutter-xs hover:scale-105 transition-transform duration-state-change anim-float-badge">
-            <ArrowForward className="w-5 h-5" />
+            <ArrowRight className="w-5 h-5" />
             <span className="font-label text-label-sm text-center leading-tight">Analyze<br />Now</span>
           </a>
         </div>
@@ -119,7 +119,7 @@ export default function AnalyzeJob() {
             className="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-inverse-surface text-light-inverse-on-surface hover:bg-light-primary transition-colors"
             onClick={handleAnalyze}
           >
-            <AutoAwesome className="w-4 h-4" aria-hidden="true" />
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
             <span className="font-label text-label-lg">Analyze Description</span>
           </button>
         </div>

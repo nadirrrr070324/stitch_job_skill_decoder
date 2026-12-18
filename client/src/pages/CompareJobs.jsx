@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Compare, SwapHorizontal } from 'lucide-react';
+import { GitCompare, ArrowLeftRight } from 'lucide-react';
 
 export default function CompareJobs() {
   const { profile, JOBS, SKILLS, showToast } = useApp();
@@ -52,7 +52,7 @@ export default function CompareJobs() {
             </div>
           </div>
           <a href="/analyze-job" className="absolute -top-3 -right-3 w-28 h-28 rounded-full bg-light-tertiary text-light-on-primary-container shadow-md flex flex-col items-center justify-center gap-gutter-xs hover:scale-105 transition-transform duration-state-change anim-float-badge">
-            <Compare className="w-5 h-5" />
+            <GitCompare className="w-5 h-5" />
             <span className="font-label text-label-sm text-center leading-tight">Decode<br />a Job</span>
           </a>
         </div>
@@ -66,14 +66,14 @@ export default function CompareJobs() {
               {Object.entries(JOBS).map(([key, job]) => <option key={key} value={key}>{job.name}</option>)}
             </select>
             <button type="button" className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm hover:text-light-on-surface transition-colors" onClick={() => { setRoleA(roleB); setRoleB(roleA); showToast('Roles swapped.'); }}>
-              <SwapHorizontal className="w-4 h-4" /> Swap
+              <ArrowLeftRight className="w-4 h-4" /> Swap
             </button>
             <label className="font-label text-label-sm text-light-on-surface-variant">Role B</label>
             <select value={roleB} onChange={(e) => setRoleB(e.target.value)} className="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface">
               {Object.entries(JOBS).map(([key, job]) => <option key={key} value={key}>{job.name}</option>)}
             </select>
             <button type="button" className="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-inverse-surface hover:text-light-inverse-on-surface transition-colors" onClick={() => showToast('Comparison updated.')}>
-              <Compare className="w-4 h-4" />
+              <GitCompare className="w-4 h-4" />
               Compare Roles
             </button>
           </div>
