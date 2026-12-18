@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { SKILLS, DEFAULT_PROFILE, DEFAULT_CHECKLIST, extractSkills, clamp, round1 } from '../utils/skills';
+import { SKILLS, DEFAULT_PROFILE, DEFAULT_CHECKLIST, extractSkills } from '../utils/skills';
 import { computeReadiness, detectJobKey, deriveTitle, customResponsibilities, customQualifications } from '../utils/helpers';
 import { JOBS } from '../utils/jobs';
 
@@ -24,13 +24,17 @@ export function AppProvider({ children }) {
   });
 
   useEffect(() => {
-    localStorage.setItem('jsd_profile', JSON.stringify(profile));
-    localStorage.setItem('jsd_checklist', JSON.stringify(checklist));
-    localStorage.setItem('jsd_interview', JSON.stringify(interview));
-    if (resume) localStorage.setItem('jsd_resume', JSON.stringify(resume));
-    else localStorage.removeItem('jsd_resume');
-    if (analysis) localStorage.setItem('jsd_analysis', JSON.stringify(analysis));
-    else localStorage.removeItem('jsd_analysis');
+    try {
+      localStorage.setItem('jsd_profile', JSON.stringify(profile));
+      localStorage.setItem('jsd_checklist', JSON.stringify(checklist));
+      localStorage.setItem('jsd_interview', JSON.stringify(interview));
+      if (resume) localStorage.setItem('jsd_resume', JSON.stringify(resume));
+      else localStorage.removeItem('jsd_resume');
+      if (analysis) localStorage.setItem('jsd_analysis', JSON.stringify(analysis));
+      else localStorage.removeItem('jsd_analysis');
+    } catch {
+      // The app remains usable when browser storage is unavailable or full.
+    }
   }, [profile, checklist, interview, resume, analysis]);
 
   const showToast = (message, type = 'success') => {
@@ -52,7 +56,7 @@ export function AppProvider({ children }) {
     return keys.filter(k => (profile[k] || 0) < low);
   };
 
-  const analyzeText = (text) => {
+  const analyzeText = useCallback((text) => {
     const clean = String(text || '').trim();
     const jobKey = detectJobKey(clean);
     const job = jobKey ? JOBS[jobKey] : null;
@@ -86,10 +90,10 @@ export function AppProvider({ children }) {
       text: clean,
       skills: skillItems,
       required, preferred, soft, responsibilities, qualifications,
-      readiness: computeReadiness(jobLike),
+      readiness: computeReadiness(jobLike, profile),
       hours: totalHours,
     };
-  };
+  }, [profile]);
 
   const setProfile = (val) => setProfileState(typeof val === 'function' ? val(profile) : val);
   const setChecklist = (val) => setChecklistState(typeof val === 'function' ? val(checklist) : val);
@@ -105,7 +109,7 @@ export function AppProvider({ children }) {
     analysis, setAnalysis,
     toasts, setToasts, showToast,
     matchedSkills, partialSkills, missingSkills,
-    analyzeText, JOBS, SKILLS, DEFAULT_PROFILE, DEFAULT_CHECKLIST,
+    analyzeText, extractSkills, JOBS, SKILLS, DEFAULT_PROFILE, DEFAULT_CHECKLIST,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

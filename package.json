@@ -4,9 +4,9 @@
   "description": "Job Skill Decoder - Career intelligence platform built with React, Node.js, and Tailwind CSS",
   "main": "server/index.js",
   "scripts": {
-    "install:all": "npm install && cd client && npm install",
-    "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\"",
-    "start": "cd server && node server/index.js",
+    "install:all": "npm install && npm --prefix client install",
+    "dev": "npm --prefix client run dev",
+    "start": "node server/index.js",
     "build": "npm --prefix client run build"
   },
   "keywords": [

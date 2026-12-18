@@ -1,5 +1,26 @@
+import { DEFAULT_PROFILE, clamp, round1 } from './skills';
+
+export function computeReadiness(jobLike, profile = DEFAULT_PROFILE) {
+  const average = (keys, fallback = []) => {
+    const values = keys.length ? keys : fallback;
+    return values.length ? values.reduce((sum, key) => sum + (Number(profile[key]) || 0), 0) / values.length : 0;
+  };
+  const required = average(jobLike.required || []);
+  const preferred = average(jobLike.preferred || []);
+  const soft = average(jobLike.soft || [], ['communication', 'problem solving']);
+  const total = (jobLike.preferred || []).length
+    ? required * 0.7 + preferred * 0.15 + soft * 0.15
+    : required * 0.8 + soft * 0.2;
+  return {
+    total: round1(clamp(total, 0, 100)),
+    required: round1(required),
+    preferred: round1(preferred),
+    soft: round1(soft),
+  };
+}
+
 export function detectJobKey(text) {
-  const value = text.toLowerCase();
+  const value = String(text || '').toLowerCase();
   const rules = [
     ['product design', 'product-design-intern'],
     ['content marketing', 'content-marketing-intern'],

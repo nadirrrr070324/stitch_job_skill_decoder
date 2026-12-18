@@ -22,8 +22,11 @@ export default function SkillGapRoadmap() {
   const readiness = analysis ? analysis.readiness : { total: 68, required: 62, preferred: 50, soft: 100 };
 
   const toggleCheck = (key) => {
-    setChecklist(prev => { const next = { ...prev, [key]: !prev[key] }; showToast(next[key] ? 'Task marked complete. Progress saved locally.' : 'Task marked incomplete. Progress saved locally.'); return next; });
-    setDoneCount(prev => prev + (checklist[key] ? -1 : 1));
+    setChecklist(prev => {
+      const next = { ...prev, [key]: !prev[key] };
+      showToast(next[key] ? 'Task marked complete. Progress saved locally.' : 'Task marked incomplete. Progress saved locally.');
+      return next;
+    });
   };
 
   return (

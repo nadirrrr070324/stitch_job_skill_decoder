@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { AutoAwesome, Code, Campaign, ArrowForward } from 'lucide-react';
+import { AutoAwesome, ArrowForward } from 'lucide-react';
 
 export default function AnalyzeJob() {
-  const { analysis, setAnalysis, analyzeText, profile, matchedSkills, partialSkills, missingSkills, showToast } = useApp();
+  const { analysis, setAnalysis, analyzeText, missingSkills, showToast } = useApp();
   const [jdText, setJdText] = useState('');
   const [charCount, setCharCount] = useState(0);
   const [output, setOutput] = useState(null);
@@ -15,8 +15,8 @@ export default function AnalyzeJob() {
     setCharCount(initial.text.length);
   }, [analysis, analyzeText]);
 
-  const handleAnalyze = () => {
-    const text = jdText.trim();
+  const handleAnalyze = (sourceText = jdText) => {
+    const text = sourceText.trim();
     if (!text) { showToast('Paste a job description or load a sample first.', 'error'); return; }
     if (text.length > 6000) { showToast('Keep the job description under 6000 characters.', 'error'); return; }
     const result = analyzeText(text);
@@ -26,9 +26,10 @@ export default function AnalyzeJob() {
     showToast(`Decoded ${result.title}. Readiness ${result.readiness.total}%.${missing.length ? ` ${missing.length} priority skill${missing.length > 1 ? 's' : ''} to build.` : ''}`);
   };
 
-  const loadSample = (key) => {
-    setJdText('Sample job description for ' + key);
-    handleAnalyze();
+  const loadSample = (text) => {
+    setJdText(text);
+    setCharCount(text.length);
+    handleAnalyze(text);
   };
 
   return (
@@ -82,7 +83,7 @@ export default function AnalyzeJob() {
             <button
               type="button"
               className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm"
-              onClick={() => { setJdText('Software Development Intern · Bengaluru / Hybrid · 6 Months · INR 25,000/month. Build and maintain backend endpoints using Python and REST APIs. Write SQL queries and collaborate using Git. Strong communication and problem solving skills.'); handleAnalyze(); }}
+              onClick={() => loadSample('Software Development Intern · Bengaluru / Hybrid · 6 Months · INR 25,000/month. Build and maintain backend endpoints using Python and REST APIs. Write SQL queries and collaborate using Git. Strong communication and problem solving skills.')}
             >
               <span className="material-symbols-outlined" aria-hidden="true">code</span>
               Load Software Intern Sample
@@ -90,7 +91,7 @@ export default function AnalyzeJob() {
             <button
               type="button"
               className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-secondary border border-light-outline-variant font-label text-label-sm"
-              onClick={() => { setJdText('Digital Marketing Intern · Remote / India · 3 Months · INR 12,000/month. Research keywords and manage content calendars. Create reports in Excel and track campaign performance. Support social posts and basic creative briefs in Figma. Strong written communication and teamwork.'); handleAnalyze(); }}
+              onClick={() => loadSample('Digital Marketing Intern · Remote / India · 3 Months · INR 12,000/month. Research keywords and manage content calendars. Create reports in Excel and track campaign performance. Support social posts and basic creative briefs in Figma. Strong written communication and teamwork.')}
             >
               <span className="material-symbols-outlined" aria-hidden="true">campaign</span>
               Load Marketing Intern Sample

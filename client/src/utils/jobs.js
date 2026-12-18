@@ -1,1 +1,58 @@
-export const JOBS = {};
+export const JOBS = {
+  'software-dev-intern': {
+    name: 'Software Development Intern', short: 'Software Dev Intern', prepHours: 38, duration: '6 Months', stipend: 'INR 25,000/mo', skills: ['python', 'sql', 'rest apis', 'git', 'fastapi', 'docker'],
+    required: ['python', 'sql', 'rest apis', 'git'], preferred: ['fastapi', 'docker'], soft: ['communication', 'problem solving'],
+    resumeKeywords: ['python', 'sql', 'git', 'rest apis', 'fastapi', 'communication', 'problem solving'],
+    responsibilities: ['Write backend endpoints with Python and REST APIs.', 'Query and update app tables using SQL.', 'Share updates via Git pull requests and write tests.'],
+    qualifications: { Education: 'B.Tech / CS Degree', Experience: 'Not specified', Duration: '6 Months', Location: 'Bengaluru / Hybrid', Stipend: 'INR 25,000/mo' },
+  },
+  'marketing-intern': {
+    name: 'Digital Marketing Intern', short: 'Digital Marketing Intern', prepHours: 22, duration: '3 Months', stipend: 'INR 12,000/mo', skills: ['excel', 'seo', 'communication', 'teamwork', 'figma'],
+    required: ['excel', 'seo', 'communication'], preferred: ['figma', 'teamwork'], soft: ['communication', 'problem solving'],
+    resumeKeywords: ['excel', 'seo', 'communication', 'writing', 'teamwork', 'figma', 'social media'],
+    responsibilities: ['Research keywords and manage content calendars.', 'Create reports in Excel and track campaign performance.', 'Support social posts and basic creative briefs in Figma.'],
+    qualifications: { Education: 'Any Degree / Recent Graduate', Experience: 'Not specified', Duration: '3 Months', Location: 'Remote / India', Stipend: 'INR 12,000/mo' },
+  },
+  'data-analyst-intern': {
+    name: 'Junior Data Analyst', short: 'Junior Data Analyst', prepHours: 30, duration: '6 Months', stipend: 'INR 18,000/mo', skills: ['sql', 'python', 'excel', 'data analysis', 'communication'],
+    required: ['sql', 'excel', 'data analysis'], preferred: ['python', 'communication'], soft: ['communication', 'problem solving'],
+    resumeKeywords: ['sql', 'excel', 'data analysis', 'python', 'communication', 'problem solving', 'reporting'],
+    responsibilities: ['Clean and explore datasets with SQL and spreadsheets.', 'Build clear reports and dashboards for product teams.', 'Explain findings in plain language to stakeholders.'],
+    qualifications: { Education: 'B.Tech / Bachelor’s in Analytics or Related Field', Experience: 'Fresher / 0–1 years', Duration: '6 Months', Location: 'Hybrid / India', Stipend: 'INR 18,000/mo' },
+  },
+  'qa-automation-intern': {
+    name: 'QA Automation Intern', short: 'QA Automation Intern', prepHours: 28, duration: '6 Months', stipend: 'INR 20,000/mo', skills: ['python', 'testing', 'git', 'rest apis', 'docker'],
+    required: ['python', 'testing', 'git'], preferred: ['rest apis', 'docker'], soft: ['problem solving', 'communication'],
+    resumeKeywords: ['python', 'testing', 'git', 'rest apis', 'docker', 'communication', 'problem solving'],
+    responsibilities: ['Test web apps and APIs using Python and pytest.', 'Maintain test scripts and Git-based CI workflows.', 'Report bugs and verify fixes with clear steps.'],
+    qualifications: { Education: 'B.Tech / CS or Testing Background', Experience: 'Not specified', Duration: '6 Months', Location: 'On-site / India', Stipend: 'INR 20,000/mo' },
+  },
+  'backend-python-intern': {
+    name: 'Backend Python Intern', short: 'Backend Python Intern', prepHours: 34, duration: '6 Months', stipend: 'INR 24,000/mo', skills: ['python', 'rest apis', 'sql', 'docker', 'git'],
+    required: ['python', 'rest apis', 'sql'], preferred: ['docker', 'git'], soft: ['problem solving', 'communication'],
+    resumeKeywords: ['python', 'rest apis', 'sql', 'docker', 'git', 'communication', 'problem solving'],
+    responsibilities: ['Build and maintain REST APIs with Python.', 'Write queries and design simple database schemas.', 'Containerize services and collaborate through Git.'],
+    qualifications: { Education: 'B.Tech / CS Degree', Experience: 'Not specified', Duration: '6 Months', Location: 'Hybrid / India', Stipend: 'INR 24,000/mo' },
+  },
+  'product-design-intern': {
+    name: 'Product Design Intern', short: 'Product Design Intern', prepHours: 20, duration: '3 Months', stipend: 'INR 15,000/mo', skills: ['figma', 'communication', 'teamwork', 'css'],
+    required: ['figma', 'communication'], preferred: ['teamwork', 'css'], soft: ['communication', 'problem solving'],
+    resumeKeywords: ['figma', 'communication', 'teamwork', 'css', 'ui design', 'problem solving', 'research'],
+    responsibilities: ['Create interfaces and design components in Figma.', 'Research user needs and turn insights into flows.', 'Collaborate with engineers and iterate on feedback.'],
+    qualifications: { Education: 'Design / Related Field or Portfolio', Experience: 'Not specified', Duration: '3 Months', Location: 'Remote / India', Stipend: 'INR 15,000/mo' },
+  },
+  'content-marketing-intern': {
+    name: 'Content Marketing Intern', short: 'Content Marketing Intern', prepHours: 18, duration: '3 Months', stipend: 'INR 12,000/mo', skills: ['seo', 'writing', 'communication', 'excel'],
+    required: ['seo', 'writing', 'communication'], preferred: ['excel'], soft: ['communication', 'project management'],
+    resumeKeywords: ['seo', 'writing', 'communication', 'excel', 'content', 'research', 'teamwork'],
+    responsibilities: ['Research keywords and draft blog/social content.', 'Edit and schedule posts with the marketing team.', 'Track performance in simple reports and spreadsheets.'],
+    qualifications: { Education: 'Any Degree / Strong Writing Portfolio', Experience: 'Not specified', Duration: '3 Months', Location: 'Remote / India', Stipend: 'INR 12,000/mo' },
+  },
+  'frontend-intern': {
+    name: 'Frontend Web Intern', short: 'Frontend Web Intern', prepHours: 32, duration: '6 Months', stipend: 'INR 22,000/mo', skills: ['javascript', 'css', 'react', 'git', 'rest apis'],
+    required: ['javascript', 'css', 'react'], preferred: ['git', 'rest apis'], soft: ['communication', 'problem solving'],
+    resumeKeywords: ['javascript', 'css', 'react', 'git', 'rest apis', 'communication', 'problem solving'],
+    responsibilities: ['Build responsive pages with JavaScript, CSS, and React.', 'Connect the UI to backend REST APIs.', 'Share components and fixes through Git.'],
+    qualifications: { Education: 'B.Tech / Bootcamp / Portfolio', Experience: 'Not specified', Duration: '6 Months', Location: 'On-site / India', Stipend: 'INR 22,000/mo' },
+  },
+};
