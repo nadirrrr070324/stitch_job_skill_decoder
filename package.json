@@ -7,7 +7,7 @@
     "install:all": "npm install && cd client && npm install",
     "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\"",
     "start": "cd server && node server/index.js",
-    "build": "cd client && npm run build"
+    "build": "npm --prefix client run build"
   },
   "keywords": [
     "react",
