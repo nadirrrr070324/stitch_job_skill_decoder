@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "installCommand": "npm --prefix client install",
   "buildCommand": "npm run build",
+  "installCommand": "npm run install:all",
   "outputDirectory": "client/dist"
 }
