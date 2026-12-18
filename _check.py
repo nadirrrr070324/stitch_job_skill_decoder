@@ -1,0 +1,6 @@
+t = open('job_skill_decoder_dashboard/Dashboard.html', encoding='utf-8').read()
+print('count app.js script:', t.count('assets/app.js'))
+print('count const dollar:', t.count('const $'))
+print('count double dollar:', t.count('const $$'))
+i = t.find('const $')
+print(repr(t[max(0, i - 300):i + 400]))

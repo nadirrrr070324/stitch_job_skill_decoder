@@ -1,0 +1,19 @@
+{
+  "name": "stitch_job_skill_decoder",
+  "version": "1.0.0",
+  "description": "Job Skill Decoder - Career intelligence platform built with React, Node.js, and Tailwind CSS",
+  "main": "server/index.js",
+  "scripts": {
+    "install:all": "npm install && cd client && npm install",
+    "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\"",
+    "start": "cd server && node server/index.js",
+    "build": "cd client && npm run build"
+  },
+  "keywords": ["react", "nodejs", "tailwind", "career", "skills"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "express": "^4.18.2"
+  }
+}
