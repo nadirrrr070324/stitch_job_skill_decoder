@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Compass, Activity, Users, FileText, GraduationCap, Briefcase, Monitor } from 'lucide-react';
+import jobSkillDecoderLogo from '../../../assets/logo.png';
 
 const NAV_ITEMS = [
   { path: '/', label: 'Dashboard', icon: Compass },
@@ -20,8 +21,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
-        <Link to="/" className="flex items-center shrink-0">
-          <span className="font-headline text-display-lg-mobile text-light-on-surface">🎯 Job Skill Decoder</span>
+        <Link to="/" className="flex items-center shrink-0" aria-label="Job Skill Decoder home">
+          <img src={jobSkillDecoderLogo} alt="Job Skill Decoder — Understand, Learn, Get Hired" className="h-12 w-32 object-contain sm:h-14 sm:w-40" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-gutter-md">
